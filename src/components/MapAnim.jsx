@@ -1,13 +1,15 @@
 import gsap from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 gsap.registerPlugin(MotionPathPlugin);
 
 const MapAnim = () => {
   const carRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    gsap.set(carRef.current, { clearProps: "all" });
+
     gsap.to(carRef.current, {
       motionPath: {
         path: "#mapPath",
@@ -18,6 +20,7 @@ const MapAnim = () => {
       duration: 10,
       ease: "none",
       repeat: -1,
+      invalidateOnRefresh: true,
     });
   }, []);
 
@@ -40,7 +43,10 @@ const MapAnim = () => {
           strokeLinecap="round"
           id="mapPath"
         />
-        <image ref={carRef} href="/redcar.png" width={40} x={190} y={100} />
+        <image ref={carRef} href="/redcar.png" width={40} x={190} y={100} style={{
+          transformBox:"fill-box",
+          transformOrigin:"center"
+        }}/>
       </svg>
     </div>
   );
